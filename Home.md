@@ -17,5 +17,8 @@
 
 **Testing Custom Detection Results**
 
+1. Find saved weights files under darknet/backup as yolo-bdd_XXXX.weights
+2. Create annotations and "test.txt" file for test images using script "convert_labels.py" from this repo. No need to move testing images to the darknet repo, as "test.txt" will be created in darknet and it lists the absolute paths to the images.  
+* To output text results of detected objects (& confidence) in images (.jpg format) to file "result.txt" instead of to console, run the following command: "./darknet detector test data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights -dont_show -ext_output < data/train.txt > result.txt"
 
 
