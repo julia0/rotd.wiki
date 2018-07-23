@@ -1,6 +1,3 @@
-**Dependencies & Requirements**
-...
-
 **Set-up with Darknet, YOLO v3 and BDD Dataset**
 
 1. Set up darknet, cloning https://github.com/AlexeyAB/darknet and compiling
