@@ -4,7 +4,7 @@
 * Adjust Makefile to settings (notably for GPU, CDUNN, and OpenCV). Run "make". 
 * Download pre-trained convolutional weights (https://pjreddie.com/media/files/darknet53.conv.74) to darknet. Should be "PATH_TO_DARKNET/darknet53.conv.74".
 2. Download BDD Images and Labels from http://bdd-data.berkeley.edu/ 
-3. Move training images to darknet
+3. Move training images to darknet. Note: it is not necessary to move labels or testing images to darknet. It is only necessary to remember/document their absolute paths for later use.
 * Make directory "bdd" for custom detection under darknet/data. Should be "PATH_TO_DARKNET/data/bdd". 
 * Move training images (all under "PATH_TO_IMAGES/images/100k/train") to this "bdd" directory. 
 4. Make training annotation files
