@@ -23,6 +23,8 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 
 1. Find saved weights files under darknet/backup as yolo-bdd_XXXX.weights
 2. Create annotations and "test.txt" file for test images using script "convert_labels.py" from this repo. No need to move testing images to the darknet repo, as "test.txt" will be created in darknet and it lists the absolute paths to the images.  
-* To output text results of detected objects (& confidence) in images (.jpg format) to file "result.txt" instead of to console, run the following command: "./darknet detector test data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights -dont_show -ext_output < data/train.txt > result.txt"
+* To output text results of detected objects (& confidence) in images (.jpg format) listed in "data/train.txt" to file "result.txt" instead of to console, run the following command: "./darknet detector test data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights -dont_show -ext_output < data/train.txt > result.txt"
+* Note: to save output images with visualized bounding boxes (as .png; not using OpenCV) replace image.c file in darknet with the one from this repo (under rotd/darknet). Run "list_imgs.py" script from this repo to generate file that points to which images to test and output visualizations. For example, can choose to only test and visualize every x-th image in testing image directory.
+
 
 
