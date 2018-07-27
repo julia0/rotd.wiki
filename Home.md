@@ -27,6 +27,7 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 * Note: to save output images with visualized bounding boxes (as .png; not using OpenCV) replace image.c file in darknet with the one from this repo (under rotd/darknet). Run "list_imgs.py" script from this repo to generate file that points to which images to test and output visualizations. For example, can choose to only test and visualize every x-th image in testing image directory.
 
 **Further integration with ROS**
+
 ROS package: ETH Zurich Robotic Systems Lab, https://github.com/leggedrobotics/darknet_ros 
 
 In cloned ROS package, per their instructions...
