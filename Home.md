@@ -26,5 +26,11 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 * To output text results of detected objects (& confidence) in images (.jpg format) listed in "data/train.txt" to file "result.txt" instead of to console, run the following command: "./darknet detector test data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights -dont_show -ext_output < data/train.txt > result.txt"
 * Note: to save output images with visualized bounding boxes (as .png; not using OpenCV) replace image.c file in darknet with the one from this repo (under rotd/darknet). Run "list_imgs.py" script from this repo to generate file that points to which images to test and output visualizations. For example, can choose to only test and visualize every x-th image in testing image directory.
 
+**Further integration with ROS**
+ROS package: ETH Zurich Robotic Systems Lab, https://github.com/leggedrobotics/darknet_ros 
 
-
+In cloned ROS package, per their instructions...
+1. Add custom .weights file to "catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/". Weights files are not provided in this rotd repo for memory sake. 
+2. Add yolo-bdd.cfg as given in this repo under rotd/cfg to "catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/cfg/".
+3. Add yolo-bdd.yaml as given in this repo under rotd/cfg to "catkin_workspace/src/darknet_ros/darknet_ros/config/".
+4. In launch file change path in line "<rosparam command="load" ns="darknet_ros" file="$(find darknet_ros)/config/your_config_file.yaml"/>" where "your_config_file" should be "yolo-bdd".
