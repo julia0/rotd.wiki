@@ -17,7 +17,7 @@
 
 **Pausing and Restarting Training**
 
-Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights" to continue training from "XXXX" weights.
+Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights" to continue training from "XXXX" weights. To keep logging outputs, add "2>&1 | tee FILE_NAME.txt" to end of command as before, using a different file name for a new file. 
 
 **Testing Custom Detection Results**
 
