@@ -14,6 +14,19 @@
 * From dir "cfg" copy/move "bdd.names" to "PATH_TO_DARKNET/data".
 * From dir "cfg" copy/move "yolo-bdd.cfg" to "PATH_TO_DARKNET/cfg". This .cfg is based off of yolov3 .cfg. 
 6. Train model from darknet directory, running command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74". To log outputs, add "2>&1 | tee FILE_NAME.txt" to end of command (applicable for Ubuntu) so is "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74 2>&1 | tee FILE_NAME.txt", where file of FILE_NAME.txt will be created in the darknet directory. 
+7. With these configuration settings, starting loss value is approximately 1000. The model should converge to loss values between 5.0 and 7.0 after approximately 2.5K iterations and fluctuate between these two values (quite significantly due to the small batch size; batch size of 64, as recommended in YOLO would be preferable). At and past 50K iterations, loss should stabilize slightly more about 5.0. 
+* It is also important to note that the significant number of iterations required is because of the large dataset (70K images for training) and the small configuration batch size set (16). Therefore, it requires 70K/16 = 4375 iterations for one epoch (where an epoch is a training run through the entire training dataset).
+* Though loss values might appear to converge after seemingly minimal iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) are still significantly compromised. For example, listed below are mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
+
+**Iteration, Epoch: mAP, IOU**
+6.5K, 1.49: 0.1055, 0.2114
+20K, 4.57: 0.1742, 0.3147
+47.8K, 10.93: 0.2078, 0.3240
+
+
+* There is minimal improvement in mAP and IOU after _____ iterations. The low values do speak to the difficulty of the BDD dataset, but significant improvements could likely be made with optimized configuration values of the network. Please see the bulleted point below and the section at the bottom of this page headlined "Hypotheses for Improving Model Further".
+ 
+* In the future, we would strive for and expect a lower loss convergence value (ideally below 1, but given the level of difficulty of the BDD dataset, it is uncertain whether such a goal is plausible). For more information about possible future experiments to improve accuracy, see the bottom of this page, headlined "Hypotheses for Improving Model Further".  
 
 
 **Pausing and Restarting Training**
@@ -27,6 +40,9 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 2. Create annotations and "test.txt" file for test images using script "convert_labels.py" from this repo. No need to move testing images to the darknet repo, as "test.txt" will be created in darknet and it lists the absolute paths to the images.  
 * To output text results of detected objects (& confidence) in images (.jpg format) listed in "data/train.txt" to file "result.txt" instead of to console, run the following command: "./darknet detector test data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights -dont_show -ext_output < data/train.txt > result.txt"
 * Note: to save output images with visualized bounding boxes (as .png; not using OpenCV) replace image.c file in darknet with the one from this repo (under rotd/darknet). Run "list_imgs.py" script from this repo to generate file that points to which images to test and output visualizations. For example, can choose to only test and visualize every x-th image in testing image directory.
+3. To get metric results (mAP, IOU, F-1, etc.) run the following command: "./darknet detector map data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights" where you should replace "XXXX" with the specific weights file you wish to run.
+* When comparing test weight results, (in general) choose the weights file that gives the highest mAP and IOU.
+* To get metric results on the **training** set, replace line 3 in bdd.data, "valid  = data/test.txt" with "valid = data/train.text". This can be helpful for tracking whether the model is overfitting or not. If validation accuracy trend largely follows the training accuracy over iterations in time (and does not decrease significantly over time, as would be indicative of overfitting), the model might not yet be running at capacity. 
 
 
 **Further integration with ROS**
@@ -38,3 +54,6 @@ In cloned ROS package, per their instructions...
 2. Add yolo-bdd.cfg as given in this repo under rotd/cfg to "catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/cfg/". Make sure to change batch and subdivisions for both to equal 1.
 3. Add yolo-bdd.yaml as given in this repo under rotd/cfg to "catkin_workspace/src/darknet_ros/darknet_ros/config/". *NOTE: Will need to change the weights file listed in this .yaml according to the name of the .weights file you use. 
 4. In launch file change path in line "<rosparam command="load" ns="darknet_ros" file="$(find darknet_ros)/config/your_config_file.yaml"/>" where "your_config_file" should be "yolo-bdd".
+
+
+**Hypotheses for Improving the Model Further**
