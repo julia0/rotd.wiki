@@ -20,11 +20,12 @@
 
 > Iteration, Epoch: mAP, IOU
 >
-> 6.5K, 1.49: 0.1055, 0.2114
->
-> 20K, 4.57: 0.1742, 0.3147
->
-> 47.8K, 10.93: 0.2078, 0.3240
+> 6.5K, 1.49: 0.1055, 0.2114  
+
+> 20K, 4.57: 0.1742, 0.3147  
+
+> 47.8K, 10.93: 0.2078, 0.3240  
+
 
 
 * There is minimal improvement in mAP and IOU after _____ iterations. The low values do speak to the difficulty of the BDD dataset, but significant improvements could likely be made with optimized configuration values of the network. Please see the bulleted point below and the section at the bottom of this page headlined "Hypotheses for Improving Model Further".
