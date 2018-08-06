@@ -18,11 +18,10 @@
 * It is also important to note that the significant number of iterations required is because of the large dataset (70K images for training) and the small configuration batch size set (16). Therefore, it requires 70K/16 = 4375 iterations for one epoch (where an epoch is a training run through the entire training dataset).
 * Though loss values might appear to converge after seemingly minimal iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) are still significantly compromised. For example, listed below are mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
 
-> Iteration, Epoch: mAP, IOU
->
-> 6.5K, 1.49: 0.1055, 0.2114 <br />  
-> 20K, 4.57: 0.1742, 0.3147  
-> 47.8K, 10.93: 0.2078, 0.3240  
+> _Iteration, Epoch: mAP, IOU_
+> 6.5K, 1.49: 0.1055, 0.2114<br />  
+> 20K, 4.57: 0.1742, 0.3147<br />  
+> 47.8K, 10.93: 0.2078, 0.3240<br />  
 
 
 
