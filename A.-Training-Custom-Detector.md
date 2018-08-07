@@ -30,21 +30,21 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 
 For example, listed below is mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
 
-> **Iteration, Epoch: mAP, IOU**<br /><br />
-> 6.5K, 1.49: 0.1055, 0.2114<br />  
-> 20K, 4.57: 0.1742, 0.3147<br />  
-> 47.8K, 10.93: 0.2078, 0.3240<br /> 
-> 50K, 11.43: 0.3084, 0.5095<br /> 
-> 100K, 22.86: 0.3713, 0.6073<br />
-> 150K, 34.29: 0.3801, 0.6239<br />
-> 200K, 45.71: 0.3983, 0.6429<br />
-> 249.9K, 57.12: 0.3968, 0.5927<br />
-> 250K, 57.14: 0.3785, 0.5629<br />
-> 270K, 61.71: 0.4005, 0.5826<br />
-> 270.1K, 61.74: 0.3997, 0.6020<br />
-> 300K, 68.57: 0.4085, 0.6276<br />
-> 350K, 80: 0.3952, 0.6061<br />
-> 369.4K, 84.43: 0.4130, 0.6374<br />
+### Example Test Results [Iteration, Epoch: mAP, IOU]
+_6.5K, 1.49_: 0.1055, 0.2114<br /> 
+_20K, 4.57_: 0.1742, 0.3147<br /> 
+_47.8K, 10.93_: 0.2078, 0.3240<br /> 
+_50K, 11.43_: 0.3084, 0.5095<br />
+_100K, 22.86_: 0.3713, 0.6073<br />
+_150K, 34.29_: 0.3801, 0.6239<br />
+_200K, 45.71_: 0.3983, 0.6429<br />
+_249.9K, 57.12_: 0.3968, 0.5927<br />
+_250K, 57.14_: 0.3785, 0.5629<br />
+_270K, 61.71_: 0.4005, 0.5826<br />
+_270.1K, 61.74_: 0.3997, 0.6020<br />
+_300K, 68.57_: 0.4085, 0.6276<br />
+_350K, 80_: 0.3952, 0.6061<br />
+_369.4K, 84.43_: 0.4130, 0.6374<br />
 
 
 * Improvement in mAP and IOU tapers off after approximately 150K iterations. This is interesting to note because the network was only trained for about 34 epochs by this point. (Training for 100 - 600+ epochs is usually appropriate for multi-class detectors). 
