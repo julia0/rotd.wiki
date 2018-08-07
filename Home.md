@@ -1,4 +1,4 @@
-## Wiki Page Directory<br />
+## Wiki Page Navigation<br />
 
 1. Training Custom Detector -- covers set-up with Darknet, Yolo v3, and the BDD dataset to train a custom multi-class detector. By default, the architecture will be Yolo (v3, base Darknet) and the 10 output classes are as follows: bike, bus, car, motor, person, rider, traffic light, traffic sign, train, truck. Basic analysis and intuition regarding the training process is documented here as well.<br />
 
