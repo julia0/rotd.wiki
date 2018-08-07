@@ -1,4 +1,4 @@
-## Set-up with Darknet, YOLO v3 and BDD Dataset
+## Set up with Darknet, YOLO v3 and BDD Dataset
 
 ## Instructions<br />
 
