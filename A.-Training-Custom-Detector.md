@@ -25,8 +25,10 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 
 ## Analysis and Next Steps<br />
 
-* It is also important to note that the significant number of iterations required is because of the large dataset (70K images for training) and the small configuration batch size set (16). Therefore, it requires 70K/16 = 4375 iterations for one epoch (where an epoch is a training run through the entire training dataset).
-* Though loss values might appear to converge after seemingly minimal iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) are still significantly compromised. For example, listed below are mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
+* It is also important to note that because of the dataset is large (70K images for training) and the default batch size is small (16, where 64 would be ideal), a significant number of iterations is needed. For context, 70K/16 = 4375 iterations are required for one epoch (where an epoch is one training run through the entire training dataset).
+* Though loss values appear to converge after a seemingly minimal number of iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) stabilize later. As such, while training, it is helpful to test training weights files (see wiki page "Testing Custom Detector") to track accuracy. To ensure the model is not overfitting (though highly unlikely in this case considering the large dataset), it can also be good to find the accuracy metrics of corresponding weight files on the **training** dataset.<br />
+
+For example, listed below is mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
 
 > **Iteration, Epoch: mAP, IOU**<br /><br />
 > 6.5K, 1.49: 0.1055, 0.2114<br />  
@@ -42,9 +44,10 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 > 270.1K, 61.74: 0.3997, 0.6020<br />
 > 300K, 68.57: 0.4085, 0.6276<br />
 > 350K, 80: 0.3952, 0.6061<br />
-> 369.4K, e: 0.4130, 0.6374<br />
+> 369.4K, 84.43: 0.4130, 0.6374<br />
 
 
-* Improvement in mAP and IOU seems to taper off after approximately 150K iterations. This is interesting to note since the network has only been trained for approximately 34 epochs by this point. (In many cases, training for at least 100 and up to 600+ epochs is appropriate, especially for multi-class detections, as is relevant here.) Variance in accuracy between close weight files are largely a result of the small batch size (see 47.8K vs 50K; 249.9K vs 250K). The low accuracy values do speak to the difficulty of the BDD dataset, but significant improvements could likely be made by optimizing network configuration. Please see the bulleted point below and the section at the bottom of this page headlined "Hypotheses for Improving Model Further".
- 
-* In the future, we would strive for and expect a lower loss convergence value (ideally below 1, but given the level of difficulty of the BDD dataset, it is uncertain whether such a goal is plausible). For more information about possible future experiments to improve accuracy, see the bottom of this page, headlined "Hypotheses for Improving Model Further".
+* Improvement in mAP and IOU tapers off after approximately 150K iterations. This is interesting to note because the network was only trained for about 34 epochs by this point. (Training for 100 - 600+ epochs is usually appropriate for multi-class detectors). 
+* Variance in accuracy between close weight files (see 47.8K vs 50K and 249.9K vs 250K) is largely a result of the small batch size. 
+* Low accuracy can partly be accounted for by the difficulty of the BDD dataset, but I suspect significant improvements could be made by optimizing the network configuration (see wiki page titled "Next Steps").
+ ** In the future, I would strive for and expect a lower loss convergence value. Per YOLO/darknet documentation, it should ideally be below 1, but given the BDD level of difficulty, I am uncertain whether such a goal is plausible (see wiki page "Next Steps").
