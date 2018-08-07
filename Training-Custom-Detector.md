@@ -18,6 +18,11 @@
 6. Train model from darknet directory, running command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74". To log outputs, add "2>&1 | tee FILE_NAME.txt" to end of command (applicable for Ubuntu) so is "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74 2>&1 | tee FILE_NAME.txt", where file of FILE_NAME.txt will be created in the darknet directory. 
 7. With these configuration settings, starting loss value is approximately 1000. The model should converge to loss values between 5.0 and 7.0 after approximately 2.5K iterations and fluctuate between these two values (quite significantly due to the small batch size; batch size of 64, as recommended in YOLO would be preferable). At and past 50K iterations, loss should stabilize slightly more about 5.0. 
 
+## Pausing and Restarting Training<br />
+
+Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights" to continue training from "XXXX" weights. To keep logging outputs, add "2>&1 | tee FILE_NAME.txt" to end of command as before, using a different file name for a new file. 
+
+
 ## Analysis and Next Steps<br />
 
 * It is also important to note that the significant number of iterations required is because of the large dataset (70K images for training) and the small configuration batch size set (16). Therefore, it requires 70K/16 = 4375 iterations for one epoch (where an epoch is a training run through the entire training dataset).
