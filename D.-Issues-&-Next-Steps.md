@@ -24,4 +24,4 @@
 3. Increase network size during training.<br />
 * **[How]** Before training, in the configuration file, increase width= and height= to 608 and 608 respectively. Would be beneficial (though not absolutely necessary) to regenerate anchor boxes (see above hypothesis #2). 
 * **[Reasoning]** _Since the model did not overfit, the dataset is large, and mAP is quite low (approximately 45%) even after 500K+ iterations, increasing the network size/resolution should increase accuracy._  
-* **[Trade-offs]**
+* **[Trade-offs]** Time. Again, if maintain such network size for detection, will face approximately 1.5x slower speeds (as tested on TitanX **without** OpenCV or CUDNN_HALF configuration settings).
