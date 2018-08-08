@@ -25,7 +25,7 @@ Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo
 
 ## Analysis and Next Steps<br />
 
-* It is also important to note that because of the dataset is large (70K images for training) and the default batch size is small (16, where 64 would be ideal), a significant number of iterations is needed. For context, 70K/16 = 4375 iterations are required for one epoch (where an epoch is one training run through the entire training dataset).
+* It is important to note that because of the dataset is large (70K images for training) and the default batch size is small (16, where 64 would be ideal), a significant number of iterations is needed. For context, 70K/16 = 4375 iterations are required for one epoch (where an epoch is one training run through the entire training dataset).
 * Though loss values appear to converge after a seemingly minimal number of iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) stabilize later. As such, while training, it is helpful to test training weights files (see wiki page "Testing Custom Detector") to track accuracy. To ensure the model is not overfitting (though highly unlikely in this case considering the large dataset), it can also be good to find the accuracy metrics of corresponding weight files on the **training** dataset.<br />
 
 For example, listed below is mAP (AP across all 10 classes) and IOU (for threshold 0.25) for the model's performance on the BDD validation set (of size 10K) of weights files at different iterations. Range for both mAP and IOU is 0-1.
