@@ -14,7 +14,7 @@
 ### Hypotheses for improving training process<br /><br />
 
 1. Increase batch size.<br />
-* **[How]** Sufficient computational resources provided, increase the batch size to 64 (current default being 16) in the yolo configuration file.
+* **[How]** Sufficient computational resources provided, increase the batch size to 64 (current default being 16) in the yolo configuration file. Preferable to not increase subdivisions (ie. better to keep at 16, but if need to, can increase to 32 or 64). 
 * **[Reasoning]** _Greater batch sizes should yield less variance in loss values from batch to batch. Since the network will "look" at more images/objects for each iteration before updating weights, training should be more "smooth"._<br /><br />
 
 2. Generate custom anchor boxes.<br />
