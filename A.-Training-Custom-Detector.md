@@ -52,5 +52,5 @@ For example, listed below is mAP (AP across all 10 classes) and IOU (for thresho
 
 * Improvement in mAP and IOU tapers off after approximately 150K iterations. This is interesting to note because the network was only trained for about 34 epochs by this point. (Training for 100 - 600+ epochs is usually appropriate for multi-class detectors). 
 * Variance in accuracy between close weight files (see 47.8K vs 50K and 249.9K vs 250K) is largely a result of the small batch size. 
-* Low accuracy can partly be accounted for by the difficulty of the BDD dataset, but I suspect significant improvements could be made by optimizing the network configuration (see wiki page titled "Next Steps").
-* In the future, I would strive for and expect a lower loss convergence value. Per YOLO/darknet documentation, it should ideally be below 1, but given the BDD level of difficulty, I am uncertain whether such a goal is plausible (see wiki page "Next Steps").
+* Low accuracy can partly be accounted for by the difficulty of the BDD dataset, but I suspect significant improvements could be made by optimizing the network configuration (see wiki page titled "Issues & Next Steps").
+* In the future, I would strive for and expect a lower loss convergence value. Per YOLO/darknet documentation, it should ideally be below 1, but given the BDD level of difficulty, I am uncertain whether such a goal is plausible (see wiki page "Issues & Next Steps").
