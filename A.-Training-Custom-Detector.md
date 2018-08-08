@@ -3,7 +3,7 @@
 ## Instructions<br />
 
 1. Set up darknet, cloning https://github.com/AlexeyAB/darknet and compiling
-* Adjust Makefile to settings (notably for GPU, CDUNN, and OpenCV). Run "make". 
+* Adjust Makefile to settings (notably for GPU, CUDNN, and OpenCV). Run "make". _Note: if possible (ie. have Tensor Core), also set CUDNN_HALF=1 to speed up training 2x and detection/testing 3x._
 * Download pre-trained convolutional weights (https://pjreddie.com/media/files/darknet53.conv.74) to darknet. Should be "PATH_TO_DARKNET/darknet53.conv.74".
 2. Download BDD Images and Labels from http://bdd-data.berkeley.edu/ 
 3. Move training images to darknet. Note: it is not necessary to move labels or testing images to darknet. It is only necessary to remember/document their absolute paths for later use.
