@@ -19,4 +19,8 @@
 
 2. Generate custom anchor boxes.<br />
 * **[How]** Could use built-in function by running command "./darknet detector calc_anchors data/bdd.data -num_of_clusters 9 -width 416 -height 416", according to AlexeyAB (https://github.com/AlexeyAB/darknet). Then replace the default anchors value list in each of the 3 [yolo] layers in the configuration file with these outputs.<br />
-* **[Reasoning]** _YOLO greatly depends on these priors when predicting possible bounding boxes. Though Alexey mentions that using the default anchors is acceptable, accuracy should improve with customization. The command above generates anchor boxes by k-means clustering. There should be 9 anchors, each as an object (width, height) pair. As explained by Alexey, for YOLO v3, the (width, height) are relative to the resized network (as set by the **network** width= and height= in the configuration file), and **not** the image resolution._  
+* **[Reasoning]** _YOLO greatly depends on these priors when predicting possible bounding boxes. Though Alexey mentions that using the default anchors is acceptable, accuracy should improve with customization. The command above generates anchor boxes by k-means clustering. There should be 9 anchors, each as an object (width, height) pair. As explained by Alexey, for YOLO v3, the (width, height) are relative to the resized network (as set by the **network** width= and height= in the configuration file), and **not** the image resolution._<br /><br />  
+
+3. Increase network size.<br />
+* **[How]** In the configuration file, increase width= and height= to 608 and 608 respectively. Would be beneficial (though not absolutely necessary) to regenerate anchor boxes (see above hypothesis #2). 
+* **[Reasoning]** Since the model did not overfit, the dataset is large, and mAP is quite low (approximately 45%) even after 500K+ iterations, increasing the network size/resolution should increase accuracy.  
