@@ -23,4 +23,4 @@
 
 3. Increase network size.<br />
 * **[How]** In the configuration file, increase width= and height= to 608 and 608 respectively. Would be beneficial (though not absolutely necessary) to regenerate anchor boxes (see above hypothesis #2). 
-* **[Reasoning]** Since the model did not overfit, the dataset is large, and mAP is quite low (approximately 45%) even after 500K+ iterations, increasing the network size/resolution should increase accuracy.  
+* **[Reasoning]** _Since the model did not overfit, the dataset is large, and mAP is quite low (approximately 45%) even after 500K+ iterations, increasing the network size/resolution should increase accuracy._  
