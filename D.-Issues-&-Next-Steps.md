@@ -11,4 +11,4 @@
 * [Solution] Data augmentation: in addition to randomly cropping images as is customary, it could be beneficial to pre-process labels specifically for objects of interest. For example, it might be useful to "cut off" horizontal/vertical sections by editing the x/y coordinates of training data labels. Specifically for YOLO label formatting, these edits would need to be made before running 'convert_labels.py' as they would change the object's center (x, y) coordinates and x/y object to image size ratio(s).
 
 ## Future Experiments
-### Hypotheses for improving training
+### Hypotheses for improving training process
