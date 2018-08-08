@@ -6,4 +6,5 @@
 * Additional data:
 * Other: Use new (custom) anchor boxes. Default anchor boxes were used from yolov3, so generating these priors according to the custom dataset could remedy some of the difficulties related to object aspect ratio. Use k-means clustering.   
 
-## Future experiments: hypotheses for improving custom detector
+## Future Experiments
+### Hypotheses for improving custom detector results
