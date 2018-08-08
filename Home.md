@@ -4,4 +4,6 @@
 
 2. Testing Custom Detector -- after going through the set-up outlined in (1), "Training Custom Detector", this page overviews various ways to output and test the custom detector's results. Again, basic analysis and intuition for test results is provided.<br />
 
-3. Integrating with ROS -- covers integration with a robotic/vehicular system developed by the ETH Zurich Robotic Systems Lab.
+3. Integrating with ROS -- covers integration with a robotic/vehicular system developed by the ETH Zurich Robotic Systems Lab.<br />
+
+4. Issues & Next Steps -- overviews issues with the detector and proposes possible solutions.
