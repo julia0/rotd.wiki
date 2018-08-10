@@ -1,4 +1,4 @@
-## Instructions<br />
+## Instructions
 
 ROS package: ETH Zurich Robotic Systems Lab, https://github.com/leggedrobotics/darknet_ros 
 
