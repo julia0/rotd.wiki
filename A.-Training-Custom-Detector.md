@@ -1,6 +1,6 @@
 ## Set up with Darknet, YOLO v3 and BDD Dataset
 
-## Instructions<br />
+## Instructions
 
 1. Set up darknet, cloning https://github.com/AlexeyAB/darknet and compiling
 * Adjust Makefile to settings (notably for GPU, CUDNN, and OpenCV). Run "make". _Note: if possible (ie. have Tensor Core), also set CUDNN_HALF=1 to speed up training 2x and detection/testing 3x._
@@ -18,12 +18,12 @@
 6. Train model from darknet directory, running command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74". To log outputs, add "2>&1 | tee FILE_NAME.txt" to end of command (applicable for Ubuntu) so is "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg darknet53.conv.74 2>&1 | tee FILE_NAME.txt", where file of FILE_NAME.txt will be created in the darknet directory. 
 7. With these configuration settings, starting loss value is approximately 1000. The model should converge to loss values between 5.0 and 7.0 after approximately 2.5K iterations and fluctuate between these two values (quite significantly due to the small batch size; batch size of 64, as recommended in YOLO would be preferable). At and past 50K iterations, loss should stabilize slightly more about 5.0. 
 
-## Pausing and Restarting Training<br />
+## Pausing and Restarting Training
 
 Run command "./darknet detector train data/bdd.data cfg/yolo-bdd.cfg backup/yolo-bdd_XXXX.weights" to continue training from "XXXX" weights. To keep logging outputs, add "2>&1 | tee FILE_NAME.txt" to end of command as before, using a different file name for a new file. 
 
 
-## Analysis and Next Steps<br />
+## Analysis and Next Steps
 
 * It is important to note that because the dataset is large (70K images for training) and the default batch size is small (16, though 64 would be ideal), a significant number of iterations is needed. For context, 70K/16 = 4375 iterations are required for one epoch (where an epoch is one training run through the entire training dataset).
 * Though loss values appear to converge after a seemingly minimal number of iterations, accuracy metrics (mAP, IOU, precision, recall, etc.) stabilize later. As such, while training, it is helpful to test training weights files (see wiki page "Testing Custom Detector") to track accuracy. To ensure the model is not overfitting (though highly unlikely in this case considering the large dataset), it can also be good to find the accuracy metrics of corresponding weight files on the **training** dataset.<br />
