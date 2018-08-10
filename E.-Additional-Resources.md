@@ -30,5 +30,5 @@
 ## Related Work<br /><br />
 
 * Keras YOLOv3 implementation: [Source code](https://github.com/qqwweee/keras-yolo3), [Comparing BDD results](https://github.com/qqwweee/keras-yolo3/issues/132)
-* 2018 BDD object detection challenge, 2nd place team [CFENet](https://arxiv.org/abs/1806.09790);  [All BDD challenge papers](http://www.wad.ai/paper.html)
+* 2018 BDD challenge: 2nd place object detection team [CFENet](https://arxiv.org/abs/1806.09790);  [All BDD challenge papers](http://www.wad.ai/paper.html)
 
