@@ -6,4 +6,6 @@ B. Testing Custom Detector -- after going through the set-up outlined in (1), "T
 
 C. Integrating with ROS -- covers integration with a robotic/vehicular system developed by the ETH Zurich Robotic Systems Lab.<br />
 
-D. Issues & Next Steps -- overviews issues with the detector and proposes possible solutions.
+D. Issues & Next Steps -- overviews issues with the detector and proposes possible solutions.<br />
+
+E. Additional Resources -- primary sources, further reading, helpful links (explanations, issues, etc.), minor notes/tips, and related work.
