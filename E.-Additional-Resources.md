@@ -2,7 +2,7 @@
 
 ### Primary Sources<br /><br /> 
 
-* [Source Code] [ROS Package](https://github.com/leggedrobotics/darknet_ros): ETH Zurich Robotic Systems Lab, Marko Bjelonic and Marco Hutter.
+* [Source code] [ROS Package](https://github.com/leggedrobotics/darknet_ros): ETH Zurich Robotic Systems Lab, Marko Bjelonic and Marco Hutter.
 
 * [Advice] [Improving Object Detection](https://github.com/AlexeyAB/darknet#how-to-improve-object-detection)
 
@@ -29,6 +29,6 @@
 
 ## Related Work<br /><br />
 
-* Keras YOLOv3 implementation: [Source](https://github.com/qqwweee/keras-yolo3); [Comparing BDD results](https://github.com/qqwweee/keras-yolo3/issues/132)
+* Keras YOLOv3 implementation: [Source code](https://github.com/qqwweee/keras-yolo3), [Comparing BDD results](https://github.com/qqwweee/keras-yolo3/issues/132)
 * 2018 BDD object detection challenge, 2nd place team [CFENet](https://arxiv.org/abs/1806.09790);  [All BDD challenge papers](http://www.wad.ai/paper.html)
 
