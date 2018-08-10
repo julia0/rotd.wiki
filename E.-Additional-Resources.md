@@ -27,7 +27,7 @@
 * For a given batch, if all images in the training data set have already been used, the network will default to reuse images to fill up the batch size.
 * Fine-tuning YOLO ("cheap" transfer learning -- faster but less accurate): 
 
-## Related Work<br /><br />
+### Related Work<br /><br />
 
 * Keras YOLOv3 implementation: [Source code](https://github.com/qqwweee/keras-yolo3), [Comparing BDD results](https://github.com/qqwweee/keras-yolo3/issues/132)
 * 2018 BDD challenge: 2nd place object detection team [CFENet](https://arxiv.org/abs/1806.09790), [All BDD challenge papers](http://www.wad.ai/paper.html)
